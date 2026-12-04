@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Healthy Body – Little Health Explorers</title>
+<style>
+:root{--ink:#34515b;--mint:#dff7ee;--pink:#ffe4ee;--yellow:#fff3c9;--blue:#e4f1ff;--purple:#eee7ff;--green:#68c69b;--coral:#ff8e9e}
+*{box-sizing:border-box}body{margin:0;font-family:"Trebuchet MS",Arial,sans-serif;color:var(--ink);background:linear-gradient(135deg,#fff8e9,#f0f8ff);min-height:100vh}
+header{padding:22px 16px;text-align:center;background:linear-gradient(120deg,#dff7ee,#ffe7ef,#fff3c9);border-bottom:4px solid white}
+h1{margin:0;font-size:clamp(2rem,6vw,3.1rem)}header p{margin:8px 0 0;font-size:1.05rem}
+.wrap{max-width:900px;margin:auto;padding:18px}
+.topbar{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+button{border:0;border-radius:18px;padding:12px 18px;font-weight:bold;font-size:1rem;color:var(--ink);background:white;box-shadow:0 4px 0 #d7e2e8;cursor:pointer}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 #d7e2e8}
+button.primary{background:#78d3ad;color:#173e36}button.pink{background:#ffcedd}button.yellow{background:#ffe59a}
+.panel{background:white;border-radius:26px;padding:22px;margin:16px 0;box-shadow:0 8px 24px #34515b12}
+.hidden{display:none!important}.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.gamecard{padding:20px;border-radius:22px;text-align:center;min-height:190px;display:flex;flex-direction:column;align-items:center;justify-content:space-between}
+.gamecard:nth-child(1){background:var(--mint)}.gamecard:nth-child(2){background:var(--purple)}.gamecard:nth-child(3){background:var(--yellow)}
+.bigemoji{font-size:3.6rem}.gamecard h3{margin:6px 0}
+h2{text-align:center;margin-top:4px}.question{font-size:1.35rem;text-align:center;font-weight:bold;margin:12px 0}
+.art{font-size:5rem;text-align:center;margin:14px}
+.answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:620px;margin:18px auto}
+.answers button{min-height:66px;background:#f0f7ff;border:2px solid #d9eaff;box-shadow:none}
+.answers button:hover{background:#e1f7ed}
+.status{text-align:center;font-size:1.1rem;font-weight:bold;min-height:30px}
+.progress{height:12px;background:#edf1f4;border-radius:20px;overflow:hidden;margin:14px 0}.bar{height:100%;width:0;background:#70cfa7;transition:width .3s}
+.meta{display:flex;justify-content:space-between;gap:10px;font-weight:bold;flex-wrap:wrap}
+footer{text-align:center;padding:20px;font-size:.9rem}
+.small{font-size:.9rem;color:#617780}.instruction{background:#fff7d9;border-radius:16px;padding:12px;text-align:center}
+@media(max-width:480px){.answers{grid-template-columns:1fr}.panel{padding:16px}}
+</style>
+</head>
+<body>
+<header>
+ <h1>🌈 My Healthy Body</h1>
+ <p>Little Health Explorers · Learn, play and stay healthy!</p>
+</header>
+<main class="wrap">
+ <div class="topbar">
+  <button id="musicBtn" class="pink" onclick="toggleMusic()">🎵 Music: ON</button>
+  <button onclick="playClick()">🔔 Sound test</button>
+ </div>
+ <section id="home" class="panel">
+  <h2>Welcome, Little Explorer! 👋</h2>
+  <p style="text-align:center">Are you ready to learn about your body and healthy habits?</p>
+  <div class="art">🧒🏻 🫶 🍎</div>
+  <div class="instruction">Choose a game. Answer 10 fun questions and collect stars! ⭐</div>
+  <div class="games">
+   <div class="gamecard"><div class="bigemoji">🧍</div><div><h3>Game 1: Build My Body!</h3><p>Learn body parts</p></div><button class="primary" onclick="startGame(0)">PLAY</button></div>
+   <div class="gamecard"><div class="bigemoji">🌙</div><div><h3>Game 2: Find My Shadow!</h3><p>Match the body part</p></div><button class="primary" onclick="startGame(1)">PLAY</button></div>
+   <div class="gamecard"><div class="bigemoji">🥦</div><div><h3>Game 3: Healthy Choices!</h3><p>Choose healthy habits</p></div><button class="primary" onclick="startGame(2)">PLAY</button></div>
+  </div>
+ </section>
+ <section id="play" class="panel hidden">
+  <div class="meta"><span id="gameName">Game</span><span id="score">⭐ 0</span></div>
+  <div class="progress"><div class="bar" id="bar"></div></div>
+  <div class="meta"><span id="count">Question 1 / 10</span><span>⭐ Collect stars!</span></div>
+  <div class="art" id="art">👀</div>
+  <div class="question" id="question"></div>
+  <div class="answers" id="answers"></div>
+  <div class="status" id="status" aria-live="polite"></div>
+  <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:12px">
+   <button class="pink" onclick="goHome()">🏠 Home</button>
+   <button id="nextBtn" class="primary hidden" onclick="nextQuestion()">Next ➜</button>
+  </div>
+ </section>
+ <section id="finish" class="panel hidden">
+  <h2>🎉 Amazing Work!</h2>
+  <div class="art">🏆 🌟 🎈</div>
+  <p id="result" class="question"></p>
+  <p class="status">You are a Healthy Body Explorer!</p>
+  <div style="text-align:center"><button class="primary" onclick="goHome()">Choose Another Game</button></div>
+ </section>
+ <section class="panel">
+  <h2>👨‍👩‍👧 Parents & Teachers</h2>
+  <p><b>Before playing:</b> Help children read the question and name the pictures. Encourage them to try independently.</p>
+  <p><b>Learning goals:</b> Identify common body parts, observe similarities and differences, and recognise everyday healthy habits.</p>
+  <p><b>Support:</b> Praise effort, repeat new words, and explain answers gently. There is no need to rush.</p>
+  <p><b>Safety:</b> Play with adult guidance. Take movement breaks and remind children that healthy choices are about balance.</p>
+ </section>
+</main>
+<footer>Made for little learners · Keep smiling and stay healthy! 💚</footer>
+<script>
+const sets = [
+ {name:"Build My Body!",items:[
+  ["Which body part helps you see?","👀",["Eyes","Ears","Nose","Hands"],0],
+  ["Which body part helps you hear?","👂",["Mouth","Ears","Feet","Eyes"],1],
+  ["Which body part helps you smell?","👃",["Nose","Hands","Knees","Ears"],0],
+  ["Which body part do you use to taste food?","👅",["Elbow","Tongue","Foot","Hair"],1],
+  ["Which body part helps you walk?","🦶",["Feet","Eyes","Nose","Teeth"],0],
+  ["Which body part helps you hold a toy?","🖐️",["Ears","Hands","Mouth","Hair"],1],
+  ["Which body part do you use to smile?","😁",["Teeth","Knees","Shoulders","Feet"],0],
+  ["Which body part is on top of your body?","🧑",["Head","Toe","Hand","Elbow"],0],
+  ["Which body part bends in the middle of your arm?","💪",["Ankle","Elbow","Chin","Ear"],1],
+  ["Which body part helps you think?","🧠",["Brain","Foot","Finger","Nose"],0]
+ ]},
+ {name:"Find My Shadow!",items:[
+  ["Find the body part that matches: 👀","◉ ◉",["Eyes","Ears","Feet","Hands"],0],
+  ["Find the body part that matches: 👂","〰️",["Nose","Ear","Mouth","Knee"],1],
+  ["Find the body part that matches: 👃","△",["Foot","Nose","Eye","Hand"],1],
+  ["Find the body part that matches: 👄","〰️",["Mouth","Ear","Finger","Hair"],0],
+  ["Find the body part that matches: 🖐️","✋",["Leg","Hand","Head","Tooth"],1],
+  ["Find the body part that matches: 🦶","▱",["Foot","Eye","Nose","Ear"],0],
+  ["Find the body part that matches: 🦵","╱",["Arm","Leg","Mouth","Hair"],1],
+  ["Find the body part that matches: 💪","∩",["Arm","Toe","Ear","Eye"],0],
+  ["Find the body part that matches: 🦷","▢",["Tooth","Hand","Knee","Nose"],0],
+  ["Find the body part that matches: 🧑","◯",["Head","Foot","Finger","Tongue"],0]
+ ]},
+ {name:"Healthy Choices!",items:[
+  ["Which is a healthy snack?","🍎",["Apple","Candy","Lollipop","Soda"],0],
+  ["What should you drink every day?","🥤",["Water","Soda","Energy drink","Sweet syrup"],0],
+  ["What keeps your teeth clean?","🪥",["Brushing teeth","Eating sweets","Skipping brushing","Drinking soda"],0],
+  ["What helps keep your body strong?","🏃",["Playing and moving","Sitting all day","Never walking","Skipping sleep"],0],
+  ["Which food is a vegetable?","🥦",["Broccoli","Chocolate","Cake","Candy"],0],
+  ["What should you do before eating?","🧼",["Wash your hands","Play in mud","Touch everything","Forget to wash"],0],
+  ["Which helps your body rest?","😴",["Getting enough sleep","Staying up all night","Skipping rest","Watching screens all night"],0],
+  ["Which is a healthy lunch choice?","🥗",["Rice, vegetables and fish","Only sweets","Only soda","Lots of candy"],0],
+  ["What should you do outside?","☀️",["Play safely and move","Run into the road","Touch hot things","Ignore safety"],0],
+  ["Is it okay to enjoy a treat sometimes?","🍦",["Yes, sometimes","Only eat treats","Never eat meals","Drink no water"],0]
+ ]}
+];
+let game=0,index=0,points=0,answered=false,musicOn=true,ctx=null,melodyTimer=null,note=0;
+function audio(){if(!ctx)ctx=new (window.AudioContext||window.webkitAudioContext)();if(ctx.state==="suspended")ctx.resume();return ctx}
+function tone(freq=660,duration=.12,type="sine",volume=.045){try{let c=audio(),o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=freq;g.gain.setValueAtTime(volume,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+duration);o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+duration)}catch(e){}}
+function playClick(){tone(740,.09)}
+function correctSound(){tone(660,.12);setTimeout(()=>tone(880,.18),110);setTimeout(()=>tone(1040,.2),230)}
+function trySound(){tone(330,.18,"triangle",.035)}
+function startMelody(){if(melodyTimer||!musicOn)return;const notes=[523,659,784,659,587,698,880,698,523,659,784,1047];melodyTimer=setInterval(()=>{if(musicOn){tone(notes[note%notes.length],.28,"sine",.018);note++}},390)}
+function stopMelody(){clearInterval(melodyTimer);melodyTimer=null}
+function toggleMusic(){musicOn=!musicOn;document.getElementById("musicBtn").textContent="🎵 Music: "+(musicOn?"ON":"OFF");if(musicOn)startMelody();else stopMelody()}
+function startGame(n){game=n;index=0;points=0;audio();startMelody();document.getElementById("home").classList.add("hidden");document.getElementById("finish").classList.add("hidden");document.getElementById("play").classList.remove("hidden");showQuestion()}
+function showQuestion(){answered=false;let item=sets[game].items[index];document.getElementById("gameName").textContent=sets[game].name;document.getElementById("score").textContent="⭐ "+points;document.getElementById("count").textContent="Question "+(index+1)+" / 10";document.getElementById("bar").style.width=(index*10)+"%";document.getElementById("art").textContent=item[1];document.getElementById("question").textContent=item[0];document.getElementById("status").textContent="";document.getElementById("nextBtn").classList.add("hidden");let box=document.getElementById("answers");box.innerHTML="";item[2].forEach((a,i)=>{let b=document.createElement("button");b.textContent=a;b.onclick=()=>choose(i,b);box.appendChild(b)})}
+function choose(i,btn){if(answered)return;answered=true;let item=sets[game].items[index],buttons=document.querySelectorAll("#answers button");buttons.forEach(b=>b.disabled=true);if(i===item[3]){points++;btn.style.background="#d8f7e8";document.getElementById("status").textContent="🌟 Great job! That is correct!";correctSound()}else{btn.style.background="#ffe2e8";buttons[item[3]].style.background="#d8f7e8";document.getElementById("status").textContent="💛 Good try! The answer is "+item[2][item[3]]+".";trySound()}document.getElementById("score").textContent="⭐ "+points;document.getElementById("bar").style.width=((index+1)*10)+"%";document.getElementById("nextBtn").classList.remove("hidden");document.getElementById("nextBtn").textContent=index===9?"See My Stars 🏆":"Next ➜"}
+function nextQuestion(){if(index<9){index++;showQuestion()}else{document.getElementById("play").classList.add("hidden");document.getElementById("finish").classList.remove("hidden");document.getElementById("result").textContent="You got "+points+" out of 10 stars! ⭐";correctSound()}}
+function goHome(){document.getElementById("play").classList.add("hidden");document.getElementById("finish").classList.add("hidden");document.getElementById("home").classList.remove("hidden")}
+</script>
+</body>
+</html>
